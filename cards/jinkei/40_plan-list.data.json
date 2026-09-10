@@ -1,0 +1,26 @@
+{
+  "summary": "「保守サービス部」の登録計画 3 件、年額概算合計 54,395,880 円。",
+  "items": [
+    {
+      "planId": "J-2026-0817-004",
+      "planLabel": "G3 × 正社員 × 3 名",
+      "fiscalYear": "2027年度",
+      "months": "12",
+      "amountText": "23,866,920 円"
+    },
+    {
+      "planId": "J-2026-0817-005",
+      "planLabel": "G1 × 正社員 × 4 名",
+      "fiscalYear": "2027年度",
+      "months": "12",
+      "amountText": "21,215,040 円"
+    },
+    {
+      "planId": "J-2026-0817-006",
+      "planLabel": "G4 × 正社員 × 1 名",
+      "fiscalYear": "2027年度",
+      "months": "10",
+      "amountText": "9,313,920 円"
+    }
+  ]
+}

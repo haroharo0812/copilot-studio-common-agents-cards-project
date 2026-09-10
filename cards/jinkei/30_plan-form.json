@@ -1,0 +1,103 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📝 要員計画の登録",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "登録内容から年額概算を自動計算して記録します。1 行（等級 × 人数）ごとに登録してください。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.Text",
+      "id": "deptName",
+      "label": "部門名",
+      "isRequired": true,
+      "errorMessage": "部門名は必須です",
+      "maxLength": 50,
+      "placeholder": "例: 保守サービス部"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "fiscalYear",
+      "label": "対象年度",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "対象年度を選択してください",
+      "choices": [
+        { "title": "2026年度", "value": "2026年度" },
+        { "title": "2027年度", "value": "2027年度" },
+        { "title": "2028年度", "value": "2028年度" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "gradeId",
+      "label": "等級",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "等級を選択してください",
+      "choices": [
+        { "title": "G1（一般）", "value": "G1" },
+        { "title": "G2（主任）", "value": "G2" },
+        { "title": "G3（係長）", "value": "G3" },
+        { "title": "G4（課長）", "value": "G4" },
+        { "title": "G5（部長）", "value": "G5" }
+      ]
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "empType",
+      "label": "雇用区分",
+      "style": "expanded",
+      "isRequired": true,
+      "errorMessage": "雇用区分を選択してください",
+      "choices": [
+        { "title": "正社員", "value": "正社員" },
+        { "title": "契約社員", "value": "契約社員" }
+      ]
+    },
+    {
+      "type": "Input.Number",
+      "id": "headcount",
+      "label": "人数",
+      "placeholder": "例: 3",
+      "min": 1,
+      "isRequired": true,
+      "errorMessage": "人数を入力してください"
+    },
+    {
+      "type": "Input.Number",
+      "id": "months",
+      "label": "対象月数（年度内）",
+      "placeholder": "例: 12",
+      "min": 1,
+      "max": 12,
+      "value": 12,
+      "isRequired": true,
+      "errorMessage": "対象月数を入力してください"
+    },
+    {
+      "type": "Input.Text",
+      "id": "notes",
+      "label": "備考（増員理由・前提など）",
+      "isMultiline": true,
+      "maxLength": 300,
+      "placeholder": "例: 新規保守契約 2 件の増加に伴う増員"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "計画を登録",
+      "data": { "actionSubmitId": "jinkei_plan_v1_submit" }
+    }
+  ]
+}

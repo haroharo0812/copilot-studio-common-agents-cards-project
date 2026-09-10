@@ -1,0 +1,59 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "🔧 対処方法",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "カテゴリ", "value": "${category}" },
+        { "title": "該当する症状", "value": "${faqTitle}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "対処手順",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${solution}",
+      "wrap": true
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "それでも解決しない場合",
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${escalation}",
+          "wrap": true
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "✔ 解決した",
+      "data": { "actionSubmitId": "help_faq_v1_resolved", "faqOutcome": "resolved" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "解決しない（サポート依頼に進む）",
+      "data": { "actionSubmitId": "help_faq_v1_toTicket", "faqOutcome": "ticket" }
+    }
+  ]
+}

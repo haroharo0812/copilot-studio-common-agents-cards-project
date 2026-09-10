@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "✅ 精算申請を受け付けました",
+      "weight": "Bolder",
+      "size": "Medium",
+      "color": "Good"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "申請ID", "value": "${requestId}" },
+        { "title": "経費種別", "value": "${expenseType}" },
+        { "title": "金額", "value": "${amountText}" },
+        { "title": "利用日", "value": "${useDate}" },
+        { "title": "支払先", "value": "${payee}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${followUpNote}",
+      "wrap": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "メニューへ戻る",
+      "data": { "actionSubmitId": "keihi_ack_v1_menu" }
+    }
+  ]
+}

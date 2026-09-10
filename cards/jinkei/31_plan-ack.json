@@ -1,0 +1,59 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "✅ 要員計画を登録しました",
+      "weight": "Bolder",
+      "size": "Medium",
+      "color": "Good"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "計画ID", "value": "${planId}" },
+        { "title": "部門", "value": "${deptName}" },
+        { "title": "対象年度", "value": "${fiscalYear}" },
+        { "title": "内訳", "value": "${planLabel}" }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "年額概算",
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${estimatedText}",
+          "size": "ExtraLarge",
+          "weight": "Bolder",
+          "color": "Accent"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${followUpNote}",
+      "wrap": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "続けて別の行を登録",
+      "data": { "actionSubmitId": "jinkei_ack_v1_again", "ackOutcome": "again" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "メニューへ戻る",
+      "data": { "actionSubmitId": "jinkei_ack_v1_menu", "ackOutcome": "menu" }
+    }
+  ]
+}

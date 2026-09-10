@@ -1,0 +1,92 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📝 精算申請",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "領収書は既存ルールどおり保管・提出してください。本申請は受付と経理への連携を行います。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "expenseType",
+      "label": "経費種別",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "経費種別を選択してください",
+      "choices": [
+        { "title": "交通費", "value": "交通費" },
+        { "title": "宿泊費", "value": "宿泊費" },
+        { "title": "接待交際費", "value": "接待交際費" },
+        { "title": "会議費", "value": "会議費" },
+        { "title": "消耗品", "value": "消耗品" },
+        { "title": "その他", "value": "その他" }
+      ]
+    },
+    {
+      "type": "Input.Date",
+      "id": "useDate",
+      "label": "利用日",
+      "isRequired": true,
+      "errorMessage": "利用日は必須です"
+    },
+    {
+      "type": "Input.Number",
+      "id": "amount",
+      "label": "金額（円・税込）",
+      "placeholder": "例: 12000",
+      "min": 0,
+      "isRequired": true,
+      "errorMessage": "金額を入力してください"
+    },
+    {
+      "type": "Input.Text",
+      "id": "payee",
+      "label": "支払先",
+      "isRequired": true,
+      "errorMessage": "支払先は必須です",
+      "maxLength": 100,
+      "placeholder": "例: ○○交通、△△ホテル"
+    },
+    {
+      "type": "Input.Text",
+      "id": "purpose",
+      "label": "目的・内容",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "目的・内容は必須です",
+      "maxLength": 300,
+      "placeholder": "例: ○○社訪問のための出張（往路）"
+    },
+    {
+      "type": "Input.Text",
+      "id": "attendees",
+      "label": "参加者（接待交際費・会議費の場合）",
+      "maxLength": 200,
+      "placeholder": "例: 先方2名（氏名・会社）、当方2名"
+    },
+    {
+      "type": "Input.Toggle",
+      "id": "urgent",
+      "title": "至急処理を希望する（支払期日が近い等）",
+      "valueOn": "true",
+      "valueOff": "false",
+      "value": "false"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "申請を送信",
+      "data": { "actionSubmitId": "keihi_request_v1_submit" }
+    }
+  ]
+}

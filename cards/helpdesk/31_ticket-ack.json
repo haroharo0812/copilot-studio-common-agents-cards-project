@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "✅ サポート依頼を受け付けました",
+      "weight": "Bolder",
+      "size": "Medium",
+      "color": "Good"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "受付番号", "value": "${ticketId}" },
+        { "title": "件名", "value": "${summary}" },
+        { "title": "カテゴリ", "value": "${category}" },
+        { "title": "緊急度", "value": "${urgency}" },
+        { "title": "資産番号", "value": "${assetNo}" }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${followUpNote}",
+      "wrap": true,
+      "spacing": "Medium"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "メニューへ戻る",
+      "data": { "actionSubmitId": "help_ack_v1_menu" }
+    }
+  ]
+}

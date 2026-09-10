@@ -1,0 +1,32 @@
+{
+  "summary": "あなたの直近の申請 3 件を表示しています。",
+  "items": [
+    {
+      "requestId": "K-2026-0817-015",
+      "payee": "△△ホテル",
+      "expenseType": "宿泊費",
+      "useDate": "2026-08-10",
+      "amountText": "12,000 円",
+      "status": "経理確認中",
+      "statusColor": "Default"
+    },
+    {
+      "requestId": "K-2026-0812-009",
+      "payee": "○○交通",
+      "expenseType": "交通費",
+      "useDate": "2026-08-05",
+      "amountText": "3,240 円",
+      "status": "承認",
+      "statusColor": "Good"
+    },
+    {
+      "requestId": "K-2026-0808-003",
+      "payee": "□□料理店",
+      "expenseType": "接待交際費",
+      "useDate": "2026-08-01",
+      "amountText": "28,600 円",
+      "status": "差戻し",
+      "statusColor": "Attention"
+    }
+  ]
+}

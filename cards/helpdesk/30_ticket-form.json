@@ -1,0 +1,103 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📝 サポート依頼",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "入力内容は情報システム部門に連携されます。緊急度「高」は即時通知されます。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.Text",
+      "id": "summary",
+      "label": "件名（症状をひと言で）",
+      "isRequired": true,
+      "errorMessage": "件名は必須です",
+      "maxLength": 80,
+      "placeholder": "例: ノートPCが起動しない（電源ランプ点滅）"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "category",
+      "label": "カテゴリ",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "カテゴリを選択してください",
+      "choices": [
+        { "title": "PC の起動・動作", "value": "起動・動作" },
+        { "title": "ネットワーク・VPN", "value": "ネットワーク" },
+        { "title": "Office・Teams", "value": "Office・Teams" },
+        { "title": "プリンター", "value": "プリンター" },
+        { "title": "パスワード・アカウント", "value": "パスワード・アカウント" },
+        { "title": "その他", "value": "その他" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "assetNo",
+      "label": "資産番号（PC 裏面のラベル）",
+      "isRequired": true,
+      "errorMessage": "資産番号は必須です",
+      "maxLength": 30,
+      "placeholder": "例: PC-2024-0123"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "urgency",
+      "label": "緊急度",
+      "style": "expanded",
+      "isRequired": true,
+      "errorMessage": "緊急度を選択してください",
+      "choices": [
+        { "title": "高（業務停止中）", "value": "高（業務停止中）" },
+        { "title": "中（支障あり・代替手段あり）", "value": "中（支障あり）" },
+        { "title": "低（質問・依頼）", "value": "低（質問）" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "detail",
+      "label": "症状の詳細（いつから・何をすると・エラーメッセージ）",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "症状の詳細は必須です",
+      "maxLength": 500,
+      "placeholder": "例: 今朝から。電源投入後にメーカーロゴのまま進まない。昨日 Windows 更新をした。"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "contactMethod",
+      "label": "折り返しの連絡方法",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "連絡方法を選択してください",
+      "choices": [
+        { "title": "Teams チャット", "value": "Teamsチャット" },
+        { "title": "電話", "value": "電話" },
+        { "title": "メール", "value": "メール" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "contactInfo",
+      "label": "連絡先（電話の場合は番号）",
+      "maxLength": 50,
+      "placeholder": "例: 090-XXXX-XXXX ／ 内線 1234"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "依頼を送信",
+      "data": { "actionSubmitId": "help_ticket_v1_submit" }
+    }
+  ]
+}

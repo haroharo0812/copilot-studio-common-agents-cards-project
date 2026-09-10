@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "PCヘルプデスクアシスタント（ヘルプナビ）",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "ご用件を選択してください。",
+      "wrap": true,
+      "spacing": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "🔧 トラブルの対処を調べる",
+      "data": { "actionSubmitId": "help_menu_v1_faq", "menuChoice": "faq" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📝 サポート依頼（問い合わせ）",
+      "data": { "actionSubmitId": "help_menu_v1_ticket", "menuChoice": "ticket" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📋 依頼状況の確認",
+      "data": { "actionSubmitId": "help_menu_v1_status", "menuChoice": "status" }
+    }
+  ]
+}

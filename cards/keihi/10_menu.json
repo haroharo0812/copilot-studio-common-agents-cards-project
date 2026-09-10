@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "経費精算アシスタント（ケイヒナビ）",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "ご用件を選択してください。",
+      "wrap": true,
+      "spacing": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "📖 経費規程・上限の確認",
+      "data": { "actionSubmitId": "keihi_menu_v1_rule", "menuChoice": "rule" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📝 精算申請",
+      "data": { "actionSubmitId": "keihi_menu_v1_request", "menuChoice": "request" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📋 申請状況の照会",
+      "data": { "actionSubmitId": "keihi_menu_v1_status", "menuChoice": "status" }
+    }
+  ]
+}

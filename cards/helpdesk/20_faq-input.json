@@ -1,0 +1,51 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "🔧 トラブルの対処を調べる",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "カテゴリを選び、症状をひと言で入力してください。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "category",
+      "label": "カテゴリ",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "カテゴリを選択してください",
+      "choices": [
+        { "title": "PC の起動・動作", "value": "起動・動作" },
+        { "title": "ネットワーク・VPN", "value": "ネットワーク" },
+        { "title": "Office・Teams", "value": "Office・Teams" },
+        { "title": "プリンター", "value": "プリンター" },
+        { "title": "パスワード・アカウント", "value": "パスワード・アカウント" },
+        { "title": "その他", "value": "その他" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "keyword",
+      "label": "症状のキーワード",
+      "isRequired": true,
+      "errorMessage": "キーワードを入力してください",
+      "maxLength": 50,
+      "placeholder": "例: 起動しない ／ 画面が黒い ／ 印刷できない"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "対処を調べる",
+      "data": { "actionSubmitId": "help_faq_v1_submit" }
+    }
+  ]
+}

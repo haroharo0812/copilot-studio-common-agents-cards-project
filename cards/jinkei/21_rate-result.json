@@ -1,0 +1,62 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "💰 標準単価・係数",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "等級", "value": "${gradeLabel}" },
+        { "title": "雇用区分", "value": "${empType}" },
+        { "title": "月額標準単価", "value": "${monthlyRateText}" },
+        { "title": "法定福利費率", "value": "${welfareRateText}" },
+        { "title": "賞与係数", "value": "${bonusFactorText}" }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "年額概算の計算式",
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "（月額 × 月数 ＋ 月額 × 賞与係数）× 人数 ×（1 ＋ 法定福利費率）",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "備考",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${notes}",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "この単価で計画を登録する",
+      "data": { "actionSubmitId": "jinkei_rate_v1_toPlan", "rateOutcome": "plan" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "メニューへ戻る",
+      "data": { "actionSubmitId": "jinkei_rate_v1_menu", "rateOutcome": "menu" }
+    }
+  ]
+}

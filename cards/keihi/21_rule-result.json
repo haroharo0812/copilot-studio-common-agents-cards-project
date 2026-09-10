@@ -1,0 +1,68 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📖 規程確認の結果",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        { "title": "経費種別", "value": "${expenseType}" },
+        { "title": "勘定科目", "value": "${accountName}" },
+        { "title": "上限", "value": "${limitNote}" },
+        { "title": "領収書", "value": "${receiptNote}" }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "${if(overLimit, 'attention', 'good')}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "${judgeText}",
+          "weight": "Bolder",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "注意点",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${notes}",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "判断に迷う場合",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${escalation}",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "この内容で精算申請に進む",
+      "data": { "actionSubmitId": "keihi_rule_v1_toRequest", "ruleOutcome": "request" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "メニューへ戻る",
+      "data": { "actionSubmitId": "keihi_rule_v1_menu", "ruleOutcome": "menu" }
+    }
+  ]
+}

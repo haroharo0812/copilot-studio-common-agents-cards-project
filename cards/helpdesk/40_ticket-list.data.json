@@ -1,0 +1,29 @@
+{
+  "summary": "あなたの直近の依頼 3 件を表示しています。",
+  "items": [
+    {
+      "ticketId": "T-2026-0817-021",
+      "ticketTitle": "ノートPCが起動しない（電源ランプ点滅）",
+      "category": "起動・動作",
+      "createdDate": "2026-08-17",
+      "status": "対応中",
+      "statusColor": "Default"
+    },
+    {
+      "ticketId": "T-2026-0810-014",
+      "ticketTitle": "VPN 接続が頻繁に切れる",
+      "category": "ネットワーク",
+      "createdDate": "2026-08-10",
+      "status": "対応中",
+      "statusColor": "Default"
+    },
+    {
+      "ticketId": "T-2026-0801-002",
+      "ticketTitle": "プリンターのトナー交換依頼",
+      "category": "プリンター",
+      "createdDate": "2026-08-01",
+      "status": "完了",
+      "statusColor": "Good"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "人件費計画アシスタント（ジンケイナビ）",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "ご用件を選択してください。",
+      "wrap": true,
+      "spacing": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "💰 標準単価・係数の確認",
+      "data": { "actionSubmitId": "jinkei_menu_v1_rate", "menuChoice": "rate" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📝 要員計画の登録（年額概算）",
+      "data": { "actionSubmitId": "jinkei_menu_v1_plan", "menuChoice": "plan" }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "📋 部門計画の照会",
+      "data": { "actionSubmitId": "jinkei_menu_v1_list", "menuChoice": "list" }
+    }
+  ]
+}

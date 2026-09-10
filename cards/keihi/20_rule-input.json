@@ -1,0 +1,51 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "📖 経費規程・上限の確認",
+      "weight": "Bolder",
+      "size": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "経費種別と金額を入力してください。規程の要点と上限判定を表示します。",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "expenseType",
+      "label": "経費種別",
+      "style": "compact",
+      "isRequired": true,
+      "errorMessage": "経費種別を選択してください",
+      "choices": [
+        { "title": "交通費", "value": "交通費" },
+        { "title": "宿泊費", "value": "宿泊費" },
+        { "title": "接待交際費", "value": "接待交際費" },
+        { "title": "会議費", "value": "会議費" },
+        { "title": "消耗品", "value": "消耗品" },
+        { "title": "その他", "value": "その他" }
+      ]
+    },
+    {
+      "type": "Input.Number",
+      "id": "amount",
+      "label": "金額（円・税込）",
+      "placeholder": "例: 12000",
+      "min": 0,
+      "isRequired": true,
+      "errorMessage": "金額を入力してください"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "規程を確認する",
+      "data": { "actionSubmitId": "keihi_rule_v1_submit" }
+    }
+  ]
+}
